@@ -8,8 +8,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         "profile.html"
     ];
 
-    const current = location.pathname.split("/").pop();
+    const page = location.pathname.split("/").filter(Boolean).pop() || "index";
 
+    const current = page.endsWith(".html") ? page : `${page}.html`;
     if (protectedPages.includes(current) && !requireLogin()) {
         return;
     }
