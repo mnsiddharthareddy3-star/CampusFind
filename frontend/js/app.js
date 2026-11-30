@@ -32,10 +32,32 @@ function requireLogin(){
   if(!getToken()){window.location.href="login.html";return false;}
   return true;
 }
-function setNav(){
-  const user=getUser();
-  const name=document.querySelector("[data-user-name]");
-  if(name) name.textContent=user?.name||"Student";
-  document.querySelectorAll("[data-logout]").forEach(btn=>btn.addEventListener("click",logout));
+function setNav() {
+    const user = getUser();
+    const loggedIn = !!getToken();
+
+    document.querySelectorAll("[data-guest-only]")
+        .forEach(el => {
+            el.hidden = loggedIn;
+        });
+
+    document.querySelectorAll("[data-auth-only]")
+        .forEach(el => {
+            el.hidden = !loggedIn;
+        });
+
+    const name = document.querySelector("[data-user-name]");
+
+    if (name) {
+        name.textContent = user?.name || "Student";
+    }
+
+    document.querySelectorAll("[data-logout]")
+        .forEach(btn => {
+            btn.addEventListener("click", e => {
+                e.preventDefault();
+                logout();
+            });
+        });
 }
 document.addEventListener("DOMContentLoaded",setNav);
