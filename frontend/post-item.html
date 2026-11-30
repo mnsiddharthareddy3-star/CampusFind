@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post an item | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script defer src="js/app.js"></script>
+    <script defer src="js/pages.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="topbar">
+        <div class="container nav">
+
+            <a class="brand" href="dashboard.html">
+                Campus<span>Find</span>
+            </a>
+
+            <nav class="navlinks">
+                <a href="dashboard.html">Dashboard</a>
+                <a class="active" href="post-item.html">Post item</a>
+                <a href="my-items.html">My items</a>
+                <a href="profile.html">Profile</a>
+
+                <button class="btn outline" data-logout>
+                    Logout
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Main Form -->
+    <main class="form-wrap">
+
+        <form class="form-card" id="post-item-form">
+
+            <h1>Report an item</h1>
+
+            <p class="muted">
+                Enter the details of the lost, found, or lendable item.
+            </p>
+
+            <!-- Success/Error Message -->
+            <div
+                id="form-message"
+                class="message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+
+            <!-- Report Type -->
+            <div class="field">
+
+                <label for="type">Report type</label>
+
+                <select id="type" name="type" required>
+
+                    <option value="LOST">Lost</option>
+
+                    <option value="FOUND">Found</option>
+
+                    <option value="LEND">Available to lend</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Item Name -->
+            <div class="field">
+
+                <label for="title">Item name</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter item name"
+                    required
+                    maxlength="150">
+
+            </div>
+
+
+            <!-- Category -->
+            <div class="field">
+
+                <label for="category">Category</label>
+
+                <input
+                    type="text"
+                    id="category"
+                    name="category"
+                    placeholder="e.g. Electronics, Books, ID card"
+                    required
+                    maxlength="100">
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="field">
+
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the item..."
+                    rows="4"
+                    required>
+                </textarea>
+
+            </div>
+
+
+            <!-- Location -->
+            <div class="field">
+
+                <label for="location">Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Where was it lost or found?"
+                    required
+                    maxlength="200">
+
+            </div>
+
+
+            <!-- Date -->
+            <div class="field">
+
+                <label for="item_date">Date</label>
+
+                <input
+                    type="date"
+                    id="item_date"
+                    name="item_date"
+                    required>
+
+            </div>
+
+
+            <!-- Submit -->
+            <button class="btn" type="submit">
+                Submit report
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

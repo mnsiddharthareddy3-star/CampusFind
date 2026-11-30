@@ -1,0 +1,113 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script defer src="js/app.js"></script>
+    <script defer src="js/pages.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="container nav">
+        <a class="brand" href="dashboard.html">
+            Campus<span>Find</span>
+        </a>
+
+        <nav class="navlinks">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="post-item.html">Post item</a>
+            <a href="my-items.html">My items</a>
+            <a href="profile.html">Profile</a>
+            <button class="btn outline" data-logout>Logout</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-head">
+        <h1>Welcome, <span data-user-name>Student</span>!</h1>
+        <p>Explore the campus lost-and-found community.</p>
+    </div>
+
+    <div class="stats">
+
+        <a href="index.html" class="stat stat-link">
+            <span class="muted">Community</span>
+            <strong>Campus</strong>
+            <span class="muted">Connected students</span>
+            <span class="card-action">Explore community →</span>
+        </a>
+
+        <a href="post-item.html" class="stat stat-link">
+            <span class="muted">Report</span>
+            <strong>Lost / Found</strong>
+            <span class="muted">Share an item report</span>
+            <span class="card-action">Post an item →</span>
+        </a>
+
+        <a href="profile.html" class="stat stat-link">
+            <span class="muted">Your account</span>
+            <strong>Active</strong>
+            <span class="muted">Signed in</span>
+            <span class="card-action">View profile →</span>
+        </a>
+
+    </div>
+
+    <section>
+        <h2>Explore Items</h2>
+        <p class="muted">Find lost, found and available items on campus.</p>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="item-search"
+                class="search-input"
+                placeholder="Search by item name, category or location..."
+            >
+
+            <select id="item-filter" class="search-input">
+                <option value="">All Items</option>
+                <option value="LOST">Lost Items</option>
+                <option value="FOUND">Found Items</option>
+                <option value="LEND">Lend Items</option>
+            </select>
+
+            <button class="btn" id="search-button">Search</button>
+
+        </div>
+
+        <div id="dashboard-message" class="message">
+            Loading items...
+        </div>
+
+        <div id="dashboard-items" class="item-grid"></div>
+
+    </section>
+
+    <div style="margin-top:30px;text-align:center;">
+        <a href="post-item.html" class="btn">
+            + Post an Item
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        CampusFind
+    </div>
+</footer>
+
+</body>
+</html>
+```
