@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "https://campusfind-backend-3sos.onrender.com/api";
 
 function getToken(){ return localStorage.getItem("campusfind_token"); }
 function getUser(){ try{return JSON.parse(localStorage.getItem("campusfind_user")||"null");}catch{return null;} }
